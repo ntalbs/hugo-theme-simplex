@@ -40,7 +40,7 @@
         </header>
         <section class="post-excerpt">
           {{ .Summary
-          | replaceRE `(?si)<(?:[hH][1-6]|blockquote)\b[^>]*>.*?</(?:[hH][1-6]|blockquote)>` ""
+          | replaceRE `(?si)<(?:[hH][1-6])\b[^>]*>.*?</(?:[hH][1-6])>` ""
           | safeHTML }}
 
           {{ if .Truncated }}
