@@ -6,27 +6,39 @@
 // slash: search this site
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    e.srcElement.blur()
+    hideKeyboardShortcut()
+    return
+  }
+
   if (e.srcElement.id === 'search') {
-    if (e.keyCode === 13 /* Enter */ ) {
+    if (e.key === 'Enter') {
       search(e.srcElement.value.trim())
       e.srcElement.value = ''
     }
     return
   }
 
-  if (e.keyCode === 74 /* j */ || (e.ctrlKey && e.keyCode === 78 /* C-n */)) {
+  if (e.key === 'j' || (e.ctrlKey && e.key.toLowerCase() === 'n' /* C-n */)) {
     window.scrollBy(0, 100)
-  } else if (e.keyCode === 75 /* k */ || (e.ctrlKey && e.keyCode === 80 /* C-p */)) {
+  } else if (e.key === 'k' || (e.ctrlKey && e.key.toLowerCase() === 'p' /* C-p */)) {
     window.scrollBy(0, -100)
-  } else if (e.keyCode === 72 && !(e.ctrlKey || e.metaKey) /* h */ || (e.ctrlKey && e.keyCode === 66)) {
+  } else if (e.key === 'h' && !(e.ctrlKey || e.metaKey) || (e.ctrlKey && e.key.toLowerCase() === 'b')) {
     nextPage()
-  } else if (e.keyCode === 76 && !(e.ctrlKey || e.metaKey) /* l */ || (e.ctrlKey && e.keyCode === 70)) {
+  } else if (e.key === 'l' && !(e.ctrlKey || e.metaKey) /* l */ || (e.ctrlKey && e.key.toLowerCase() === 'f')) {
     prevPage()
-  } else if (e.keyCode === 191) { // '/'
+  } else if (e.key === '/') {
     window.scrollTo(0,0)
     e.preventDefault()
     document.getElementById('search').focus();
+  } else if (e.key === '?') {
+    showKeyboardShortcut()
   }
+})
+
+document.querySelector('.shortcuts .close a').addEventListener('click', e => {
+  hideKeyboardShortcut()
 })
 
 function isPostPage(path) {
@@ -62,4 +74,12 @@ function search(keyword) {
     return
   }
   window.open(`https://www.google.com/search?q=${keyword}+site%3Antalbs.github.io`, '_blank')
+}
+
+function showKeyboardShortcut() {
+  document.querySelector('.shortcuts').style = 'display:block'
+}
+
+function hideKeyboardShortcut() {
+  document.querySelector('.shortcuts').style = 'display:none'
 }
