@@ -8,7 +8,7 @@
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     e.srcElement.blur()
-    hideKeyboardShortcut()
+    hideKeyboardShortcutPane()
     return
   }
 
@@ -33,12 +33,16 @@ document.addEventListener('keydown', e => {
     e.preventDefault()
     document.getElementById('search').focus();
   } else if (e.key === '?') {
-    showKeyboardShortcut()
+    toggleKeyboardShortcutsPane()
   }
 })
 
-document.querySelector('.shortcuts .close a').addEventListener('click', e => {
-  hideKeyboardShortcut()
+document.addEventListener('click', e => {
+  const closeLink = e.target.closest('.shortcuts .close a');
+  if (!closeLink) return
+
+  e.preventDefault();
+  hideKeyboardShortcutPane()
 })
 
 function isPostPage(path) {
@@ -76,10 +80,10 @@ function search(keyword) {
   window.open(`https://www.google.com/search?q=${keyword}+site%3Antalbs.github.io`, '_blank')
 }
 
-function showKeyboardShortcut() {
-  document.querySelector('.shortcuts').style = 'display:block'
+function toggleKeyboardShortcutsPane() {
+  document.querySelector('.shortcuts').classList.toggle('hidden')
 }
 
-function hideKeyboardShortcut() {
-  document.querySelector('.shortcuts').style = 'display:none'
+function hideKeyboardShortcutPane() {
+  document.querySelector('.shortcuts').classList.add('hidden')
 }
