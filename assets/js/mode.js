@@ -1,5 +1,5 @@
-const light = 'light'
-const dark  = 'dark'
+const light = 'light';
+const dark  = 'dark';
 
 export function getMode () {
   return localStorage.getItem('mode') || light;
@@ -7,9 +7,9 @@ export function getMode () {
 
 export function switchMode (mode) {
   if (mode === light) {
-    setMode(light)
+    setMode(light);
   } else {
-    setMode(dark)
+    setMode(dark);
   }
 }
 
