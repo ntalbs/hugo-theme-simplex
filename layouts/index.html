@@ -14,6 +14,9 @@
       {{ range sort .Paginator.Pages }}
       <article class="post {{ if .Params.math }}with-math{{ end }}">
         <header class="post-header">
+          <h2 class="post-title">
+            <a href="{{ .RelPermalink }}"{{ if .Draft }} class="draft"{{ end }}>{{ .Title }}</a>
+          </h2>
           <span class="post-meta">
             <time datetime="{{ .Date.Format $.Site.Params.fmt.ISO8601 }}"
                   itemprop="datePublished">{{ .Date.Format $.Site.Params.fmt.ISO8601 }}
@@ -23,9 +26,6 @@
             <a href="/tags/{{ . | lower }}/">{{ partial "format-tag.html" . }}</a>
             {{ end }}
           </span>
-          <h2 class="post-title">
-            <a href="{{ .RelPermalink }}"{{ if .Draft }} class="draft"{{ end }}>{{ .Title }}</a>
-          </h2>
           {{ $page := . }}
           {{ with index .Params "feature-image" }}
           <figure class="feature-image">

@@ -10,6 +10,9 @@
     <main class="container" role="main">
       <article class="post {{ if .Params.math }}with-math{{ end }}">
         <header>
+          <h1 class="post-title{{ if .Draft }} draft{{ end }}">
+            {{ .Title }}
+          </h1>
           <p class="post-meta">
             <time datetime="{{ .Date.Format $.Site.Params.fmt.ISO8601 }}" itemprop="datePublished">{{ .Date.Format $.Site.Params.fmt.ISO8601 }}</time>
             on
@@ -17,9 +20,6 @@
             <a href="/tags/{{ . | lower }}/">{{ partial "format-tag.html" . }}</a>
             {{ end }}
           </p>
-          <h1 class="post-title{{ if .Draft }} draft{{ end }}">
-            {{ .Title }}
-          </h1>
           {{ with index .Params "feature-image" }}
           {{ if not .listonly }}
           <figure class="feature-image">
