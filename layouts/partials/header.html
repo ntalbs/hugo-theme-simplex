@@ -1,3 +1,27 @@
+<meta charset="UTF-8">
+<meta http-equiv='content-language' content='ko-KR'>
+<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify }}{{ else }}{{ .Site.Params.desc }}{{ end }}">
+<meta name="keywords" content="{{ if .Keywords }}{{ delimit .Keywords  "," }}{{ end }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ if .Site.Params.Google.SiteVerification }}
+<meta name="google-site-verification" content="{{ .Site.Params.Google.SiteVerification }}">
+{{ end }}
+
+<title>{{ .Title }}{{ if eq .IsHome false }} {{ .Site.Title }}{{ end }}</title>
+<link rel="shortcut icon" href="/favicon.ico">
+
+{{ $css := slice
+(resources.Get "css/style.css")
+(resources.Get "css/highlight.css")
+| resources.Concat "css/style.css"
+| minify
+}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200&display=swap">
+
 <script>
  const mode = localStorage.getItem('mode') || 'light';
  document.documentElement.dataset.theme = mode;
@@ -14,9 +38,7 @@
 
  gtag('config', '{{ .Site.Config.Services.GoogleAnalytics.ID }}');
 </script>
-{{ if .Site.Params.Google.SiteVerification }}
-<meta name="google-site-verification" content="{{ .Site.Params.Google.SiteVerification }}">
-{{ end }}
+
 <script type="text/javascript">
  (function(c,l,a,r,i,t,y){
    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -25,23 +47,3 @@
  })(window, document, "clarity", "script", "jce8mxrx8a");
 </script>
 {{ end }}
-
-<meta charset="UTF-8">
-<meta http-equiv='content-language' content='ko-KR'>
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else if .Summary }}{{ .Summary | plainify }}{{ else }}{{ .Site.Params.desc }}{{ end }}">
-<meta name="keywords" content="{{ if .Keywords }}{{ delimit .Keywords  "," }}{{ end }}">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }}{{ if eq .IsHome false }} {{ .Site.Title }}{{ end }}</title>
-<link rel="shortcut icon" href="/favicon.ico">
-
-{{ $css := slice
-(resources.Get "css/style.css")
-(resources.Get "css/highlight.css")
-| resources.Concat "css/style.css"
-| minify
-}}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200&display=swap" rel="stylesheet">
