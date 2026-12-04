@@ -387,7 +387,7 @@ blockquote {
   overflow: auto;
 }
 
-p code, li code { /* XXX: p, li 필요??? */
+p code, li code {
   padding: 3px 3px 1px 3px;
   font-size: 0.8em;
   white-space: pre-line;
