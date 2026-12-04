@@ -4,8 +4,11 @@
 // prev page: h or C-b
 // next page: l or C-f
 // search: /
+// switch theme: m
 // Esc: focus main window
 // ?: toggle keyboard shortcut help
+
+import {switchMode} from './mode.js';
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -34,6 +37,8 @@ document.addEventListener('keydown', e => {
     window.scrollTo(0,0);
     e.preventDefault();
     document.getElementById('search').focus();
+  } else if (e.key === 'm') {
+    switchMode();
   } else if (e.key === '?') {
     toggleKeyboardShortcutsPane();
   }

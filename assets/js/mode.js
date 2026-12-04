@@ -5,7 +5,8 @@ export function getMode () {
   return localStorage.getItem('mode') || light;
 }
 
-export function switchMode (mode) {
+export function switchMode () {
+  let mode = getMode() === 'light' ? 'dark' : 'light'
   if (mode === light) {
     setMode(light);
   } else {
@@ -32,5 +33,5 @@ function changeGiscusTheme(theme) {
 let modeSwitch = document.getElementById('mode-switch');
 
 modeSwitch.addEventListener('click', (e) => {
-  switchMode(getMode() === 'light' ? 'dark' : 'light')
+  switchMode()
 });
