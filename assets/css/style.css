@@ -780,17 +780,17 @@ twitter-widget, video {         /* XXX: ??? */
   }
 }
 
-.poweredby {                    /* XXX: Hugo, not Ghost */
-  .icon-ghost {
+.poweredby {
+  .hugo {
     font-weight: 700;
     text-decoration: none;
   }
 
-  .icon-ghost:hover {
+  .hugo:hover {
     text-decoration: none;
   }
 
-  .icon-ghost:before {
+  .hugo:before {
     font-size: 1rem;
     margin-right: 0.2em;
   }
