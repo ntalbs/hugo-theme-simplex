@@ -460,10 +460,10 @@ pre {
   }
 }
 
-twitter-widget, video {         /* XXX: ??? */
+video {
   display: block;
   margin: auto;
-  max-width: 95%;
+  max-width: 100%;
 }
 
 
