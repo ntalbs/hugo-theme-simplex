@@ -32,7 +32,6 @@ simplex/
       - mathjax.html
       - page-bottom.html
       - page-top.html
-      - pager.html
       - progress.html
       - social.html
     + tags
