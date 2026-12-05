@@ -234,11 +234,14 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 1.6em;
 }
 
-h1, h2.post-title {
-  font-size: clamp(2.4rem, 8vw, 2.8rem);
-  line-height: 1.2em;
-  letter-spacing: -1px;
-  margin-left: -2px;
+.post-title {
+  h1&, h2& {
+    font-size: clamp(2.4rem, 8vw, 2.8rem);
+    line-height: 1.2em;
+    letter-spacing: -1px;
+    margin-left: -2px;
+    margin-bottom: 0;
+  }
 }
 
 h1.none {
