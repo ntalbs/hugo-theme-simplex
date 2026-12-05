@@ -649,20 +649,12 @@ video {
   text-decoration: none;
 }
 
-.post-header h1, .post-header h2 {
-  margin-bottom: 0;
-}
-
 .post-meta {
   display: inline-block;
   font-size: 1.6rem;
   padding-top: 0;
   margin-bottom: 0;
   color: var(--post-meta);
-}
-
-.post-meta + h1, .post-meta + h2 {
-  margin-top: 0;
 }
 
 .draft {
