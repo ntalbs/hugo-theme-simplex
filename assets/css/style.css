@@ -1,25 +1,30 @@
 :root {
   --background: #fff;
-  --text: #000;
-  --heading: #444;
-  --link: #666;
-  --link-hover: #999;
-  --inline-code-bg: #eee;
-  --box-fg: #808080;
-  --box-bg: #eee;
+  --text: #00121f;
+  --heading: #2a6f97;
+  --link: #2a6f97;
+  --link-hover: #2a6f97;
+  --inline-code-bg: #ecf6fe;
+  --box-fg: #00121f;
+  --box-bg: #ecf6fe;
   --progress-bg: rgba(80,80,80,0.5);
   --post-meta: #888;
-  --tagbox: #555;
+  --tag-fg: #003257;
+  --tag-bg: #fff;
+  --tag-border: 1px dotted #003257;
+  --tag-hover-fg: #fff;
+  --tag-hover-bg: #003257;
+  --tag-hover-border: 1px solid #003257;
   --line: #ddd;
   --circle: #fff;
-  --navbar-bg: #444;
-  --search-box-bg: #d3d3d3;
-  --footer-bg: #333;
+  --navbar-bg: #00121f;
+  --search-box-bg: #f9fdff;
+  --footer-bg: #00121f;
   --invert-amt: 0;
   --img-brightness: 1;
 /* code highlight: xcode */
   --Foreground: #000;
-  --Background: #eee;
+  --Background: #f9fdff;
   --Error: #000;
   --Keyword: #a90d91;
   --KeywordConstant: #a90d91;
@@ -96,7 +101,7 @@
   --box-bg: #212d39;
   --progress-bg: rgba(0,0,0,0.5);
   --post-meta: #999;
-  --tagbox: #888;
+  --tag-fg: #888;
   --line: #444;
   --circle: #444;
   --navbar-bg: #2b3642;
@@ -290,6 +295,7 @@ a {
   color: var(--link);
   transition: color ease 0.3s;
   &:hover {
+    text-shadow: 0 0 5px color-mix(in srgb, var(--link-hover) 50%, transparent);
     color: var(--link-hover);
   }
 }
@@ -360,7 +366,7 @@ figure {
 blockquote {
   margin: 1.6em 0 1.6em 0;
   padding: 0.4em 0.6em;
-  color: var(--text);
+  color: var(--box-fg);
   background-color: var(--box-bg);
 
   ul, ol {
@@ -679,17 +685,18 @@ video {
 
   a {
     font-size: 0.8em;
-    padding: 2px 6px;
-    margin: 2px;
-    color: var(--tagbox);
-    border-radius: 5px;
+    padding: 2px 5px 0px 5px;
+    margin: 0px 3px;
+    color: var(--tag-fg);
+    background-color: var(--tag-bg);
+    border: var(--tag-border);
+    border-radius: 6px;
     text-decoration: none;
-    border: 1px dotted #bbb;
 
     &:hover {
-      color: #fff;
-      background-color: #999;
-      border: 1px solid #888;
+      color: var(--tag-hover-fg);
+      background-color: var(--tag-hover-bg);
+      border: var(--tag-hover-border);
     }
 
     sup {
