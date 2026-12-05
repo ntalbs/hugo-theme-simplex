@@ -24,7 +24,11 @@
           {{ if not .listonly }}
           <figure class="feature-image">
             <img src="{{ .src }}"
-                 alt="{{ .alt | default $.Title }}" />
+                 alt="{{ .alt | default $.Title }}"
+                 {{ if .class }}
+                 class="{{ .class }}"
+                 {{ end }}
+            />
           </figure>
           {{ end }}
           {{ end }}
