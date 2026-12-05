@@ -391,6 +391,7 @@ blockquote {
   text-align: right;
 }
 .highlight pre {
+  margin: 20px 0;
   padding: 5px 10px;
   font-size: 1.4rem;
   letter-spacing: -1px;
