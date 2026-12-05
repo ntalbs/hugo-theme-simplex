@@ -284,6 +284,22 @@ img {
   &.invert-safe {
     filter: invert(var(--invert-amt));
   }
+
+  &.shadow {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+
+  &.round-corner {
+    border-radius: 10px;
+  }
+
+  &.bottom-round-corner {
+    border-radius: 0 0 10px 10px;
+  }
+
+  &.extra-margin {
+    margin: 20px;
+  }
 }
 
 p {
