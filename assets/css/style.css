@@ -1,14 +1,14 @@
 :root {
   --background: #fff;
   --text: #00121f;
-  --heading: #2a6f97;
+  --heading: #005b96;
   --link: #2a6f97;
-  --link-hover: #2a6f97;
-  --inline-code-bg: #e6f9f7;
+  --link-hover: #1589d5;
+  --inline-code-bg: #E8FAFF;
   --box-fg: #00121f;
-  --box-bg: #e6f9f7;
+  --box-bg: #E8FAFF;
   --progress-bg: rgba(80,80,80,0.5);
-  --post-meta: #888;
+  --post-meta: #005b96;
   --tag-fg: #00121f;
   --tag-bg: #fff;
   --tag-border: 1px solid #c5e5fc;
@@ -28,7 +28,7 @@
   --console-bg: #00121f;
 /* code highlight: xcode */
   --Foreground: #000;
-  --Background: #d7f6f9;
+  --Background: #E8FAFF;
   --Error: #000;
   --Keyword: #a90d91;
   --KeywordConstant: #a90d91;
@@ -326,7 +326,7 @@ a {
   color: var(--link);
   transition: color ease 0.3s;
   &:hover {
-    text-shadow: 0 0 5px color-mix(in srgb, var(--link-hover) 50%, transparent);
+    text-shadow: 0 0 5px color-mix(in srgb, var(--link-hover) 20%, transparent);
     color: var(--link-hover);
   }
 }
