@@ -39,10 +39,13 @@
           {{ end }}
         </header>
         <section class="post-excerpt">
-          {{ .Summary
-          | replaceRE `(?si)<(?:[hH][1-6])\b[^>]*>.*?</(?:[hH][1-6])>` ""
-          | safeHTML }}
-
+          {{ if .Params.summary }}
+            <p>{{ .Params.summary }}</p>
+          {{ else }}
+            {{ .Summary
+            | replaceRE `(?si)<(?:[hH][1-6])\b[^>]*>.*?</(?:[hH][1-6])>` ""
+            | safeHTML }}
+          {{ end }}
           {{ if .Truncated }}
           <p>
             <a class="button is-link" href="{{ .RelPermalink }}" style="height:28px">
