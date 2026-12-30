@@ -716,6 +716,7 @@ video {
     }
 
     sup {
+      line-height: 0;
       &::before {
         content: "(";
       }
